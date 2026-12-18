@@ -1,0 +1,8 @@
+Engine: paper_trader_dip.py | primary 0.5%/side, stress 0.9%/side | OOS 2022-01-01 to 2025-05-31
+
+================================================================================
+  STAGE 0: engine validation (breakout rules, live four, 2 slots, primary cost)
+================================================================================
+  Got:    Sharpe 1.42 | DD -4.5% | PF 2.78 | trades 72
+  Frozen: Sharpe 1.42 +/-0.05 | DD -4.5%% +/-0.5pt | trades 72 +/-2
+  STAGE 0: PASS
