@@ -30,7 +30,7 @@ ENGINE_MD5 = "c5c2c63b27984ad4077b0d8ef7ced2df"
 TEST_MD5 = "58a88db97f4c8ca96beb9aa605d35827"
 
 LOAD_START = "2017-01-01"
-END_CRYPTO, END_EQUITY = "2021-12-31", "2022-01-01"
+END_CRYPTO, END_EQUITY = "2022-01-01", "2022-01-01"
 LAST_DAY = real_date(2021, 12, 31)
 SIM_START = real_date(2018, 1, 1)
 EX_A, EX_B = pd.Timestamp("2018-01-01"), pd.Timestamp("2021-12-31")
@@ -47,9 +47,11 @@ R_SHARPE, R_DD = 0.8, -0.20
 INTERP = [
     "J1 Data loaded from 2017-01-01 as lookback only (so the 200-day BTC "
     "average exists early in 2018). Simulation and scoring start 2018-01-01. "
-    "Crypto end date 2021-12-31 (Binance end is inclusive of that day's bar), "
-    "equities end date 2022-01-01 (Yahoo end is exclusive). The script aborts "
-    "if any bar after 2021-12-31 is present.",
+    "End date 2022-01-01 for every asset; the loader treats it as exclusive, "
+    "so the last bar is 2021-12-31. Disclosure: Binance includes the bar "
+    "that opens on the end date in its response, so the loader receives "
+    "one 2022-01-01 crypto bar and drops it; this script never sees or "
+    "uses it. The script aborts if any bar after 2021-12-31 reaches it.",
     "J2 E1 replays paper_trader_dip.py (BRK) day by day from 2018-01-01, "
     "13 assets, 13 slots, 0.5% per side + $1, $10,000 start. History before "
     "2018 is visible to the engine as lookback.",
