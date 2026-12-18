@@ -1,0 +1,72 @@
+Engine: paper_trader_dip.py | primary 0.5%/side, stress 0.9%/side | OOS 2022-01-01 to 2025-05-31
+
+================================================================================
+  STAGE 0: engine validation (breakout rules, live four, 2 slots, primary cost)
+================================================================================
+  Got:    Sharpe 1.42 | DD -4.5% | PF 2.78 | trades 72
+  Frozen: Sharpe 1.42 +/-0.05 | DD -4.5%% +/-0.5pt | trades 72 +/-2
+  STAGE 0: PASS
+
+================================================================================
+  STAGE 1: V1 (13 assets, 2 slots, primary cost)
+================================================================================
+  OOS: Sharpe -1.65 | DD -14.8% | PF 0.53 | trades 222 (65.1/yr) | P&L $-1257
+  IS Sharpe -0.79 | 2022: return -4.4%, DD -4.6%
+    G1 OOS Sharpe >= 1.0                 FAIL
+    G2 OOS max DD >= -10%                FAIL
+    G3 OOS PF >= 1.5                     FAIL
+    G4 OOS trades/yr >= 40               PASS
+    G5 2022 ret >= -5% and DD >= -12%    PASS
+    G8 IS Sharpe > 0                     FAIL
+    G6, G7 not run (an earlier gate already failed)
+  V1 STAGE 1: FAIL
+  INFORMATIONAL:
+    avg hold 3.0 days
+    OOS P&L by asset: NVDA +115, XRP-USD +18, BTC-USD -28, UNI-USD -33, NEAR-USD -56, ADA-USD -63, LINK-USD -84, LTC-USD -106, SOL-USD -144, ZEC-USD -163, DOGE-USD -170, ETH-USD -217, GLD -326
+    exposure 40% of days, avg positions 0.54
+    correlation of daily returns with breakout baseline: 0.11
+    4 slots: Sharpe -1.41 | DD -16.9% | trades 288 (84.4/yr)
+
+================================================================================
+  STAGE 1: V2 (13 assets, 2 slots, primary cost)
+================================================================================
+  OOS: Sharpe 0.52 | DD -1.8% | PF 1.50 | trades 70 (20.5/yr) | P&L $+338
+  IS Sharpe -0.13 | 2022: return -0.2%, DD -1.8%
+    G1 OOS Sharpe >= 1.0                 FAIL
+    G2 OOS max DD >= -10%                PASS
+    G3 OOS PF >= 1.5                     PASS
+    G4 OOS trades/yr >= 40               FAIL
+    G5 2022 ret >= -5% and DD >= -12%    PASS
+    G8 IS Sharpe > 0                     FAIL
+    G6, G7 not run (an earlier gate already failed)
+  V2 STAGE 1: FAIL
+  INFORMATIONAL:
+    avg hold 5.2 days
+    OOS P&L by asset: SOL-USD +213, DOGE-USD +180, UNI-USD +91, ADA-USD +44, XRP-USD +39, BTC-USD +36, NVDA +10, ETH-USD +9, LTC-USD -36, NEAR-USD -54, LINK-USD -76, ZEC-USD -119
+    exposure 19% of days, avg positions 0.29
+    correlation of daily returns with breakout baseline: 0.01
+    4 slots: Sharpe 0.55 | DD -3.0% | trades 100 (29.3/yr)
+
+================================================================================
+  STAGE 1: V3 (13 assets, 2 slots, primary cost)
+================================================================================
+  OOS: Sharpe -0.78 | DD -9.8% | PF 0.61 | trades 90 (26.4/yr) | P&L $-661
+  IS Sharpe -1.09 | 2022: return -6.7%, DD -7.3%
+    G1 OOS Sharpe >= 1.0                 FAIL
+    G2 OOS max DD >= -10%                PASS
+    G3 OOS PF >= 1.5                     FAIL
+    G4 OOS trades/yr >= 40               FAIL
+    G5 2022 ret >= -5% and DD >= -12%    FAIL
+    G8 IS Sharpe > 0                     FAIL
+    G6, G7 not run (an earlier gate already failed)
+  V3 STAGE 1: FAIL
+  INFORMATIONAL:
+    avg hold 6.1 days
+    OOS P&L by asset: NVDA +204, BTC-USD +202, ADA-USD +13, LINK-USD +6, ETH-USD -10, SOL-USD -57, DOGE-USD -57, LTC-USD -98, GLD -103, NEAR-USD -113, UNI-USD -125, ZEC-USD -229, XRP-USD -293
+    exposure 30% of days, avg positions 0.44
+    correlation of daily returns with breakout baseline: 0.04
+    4 slots: Sharpe -0.78 | DD -14.5% | trades 137 (40.2/yr)
+
+  STAGE 1 PASSERS: NONE
+  NEXT: log in DIPBUY_RESULTS.md; track closes
+
